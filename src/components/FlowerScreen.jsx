@@ -191,14 +191,14 @@ export default function FlowerScreen({ onRestart }) {
               </div>
               <h2 style={{
                 fontFamily: 'var(--font-display)',
-                fontSize: landscapeMode ? '2.1rem' : '2.4rem',
+                fontSize: landscapeMode ? '1.9rem' : '2.1rem',
                 color: '#1e40af',
                 lineHeight: 1.05,
                 margin: '2px 0 0 0',
                 letterSpacing: '-0.5px',
                 textShadow: '0 2px 10px rgba(59, 130, 246, 0.2)',
               }}>
-                James 🍵✨
+                Muhammad Rizky Aditiya 🤍✨
               </h2>
             </div>
 
@@ -215,7 +215,7 @@ export default function FlowerScreen({ onRestart }) {
               textAlign: 'left',
             }}>
               <p style={{ marginBottom: 12, fontWeight: 500 }}>
-                Selamat ulang tahun yang ke-21, James. Semoga di usia yang baru ini, kamu senantiasa dikelilingi kebahagiaan, kedamaian, dan kehangatan. Terima kasih atas segala kebaikan dan inspirasi yang kamu hadirkan. 🍵✨
+                Selamat ulang tahun yang ke-16, SAYANGG. Semoga di usia yang baru ini, kamu senantiasa dikelilingi kebahagiaan, kedamaian, dan kehangatan. Terima kasih atas segala kebaikan dan keindahan yang kamu hadirkan. 🤍✨
               </p>
               
               <div style={{
@@ -227,7 +227,7 @@ export default function FlowerScreen({ onRestart }) {
                 color: '#1e40af',
                 lineHeight: 1.35,
               }}>
-                Selamat Ulang Tahun Ke-21, James 🍵✨
+                Selamat Ulang Tahun Ke-16, Rizky 🤍✨
               </div>
             </div>
 

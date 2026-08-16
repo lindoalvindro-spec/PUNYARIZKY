@@ -80,7 +80,15 @@ export default function App() {
       {/* Background Layer (visible on non-splash stages) */}
       {stage !== 'splash' && (
         <div className="bg-layer">
-          <img src="/background.jpg" alt="" className="bg-layer__image" />
+          <video
+            src="/rizky-video.mp4"
+            autoPlay
+            loop
+            muted
+            playsInline
+            className="bg-layer__image"
+            style={{ objectFit: 'cover', width: '100%', height: '100%' }}
+          />
           <div className="bg-gradient" />
         </div>
       )}

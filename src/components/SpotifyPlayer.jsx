@@ -5,7 +5,46 @@ import {
 } from 'lucide-react';
 import gsap from 'gsap';
 
+const PLAYLIST = [
+  {
+    id: 1,
+    title: 'Pasilyo',
+    artist: 'SunKissed Lola',
+    src: '/Pasilyo_spotdown.org.mp3',
+    cover: '/pasilyo.webp',
+  },
+  {
+    id: 2,
+    title: 'Shape of My Heart',
+    artist: 'Backstreet Boys',
+    src: '/Shape of My Heart_spotdown.org.mp3',
+    cover: '/Shape of my heart Backstreet Boys.jfif',
+  },
+  {
+    id: 3,
+    title: 'Mirrors',
+    artist: 'Justin Timberlake',
+    src: '/Mirrors_spotdown.org.mp3',
+    cover: '/Justin-Timberlake-The-20-20-Experience-2-of-2-Album-image.webp',
+  },
+  {
+    id: 4,
+    title: 'THANK YOU 4 LOVIN\' ME',
+    artist: 'Album Version',
+    src: '/THANK YOU 4 LOVIN\' ME_spotdown.org.mp3',
+    cover: '/artworks-8kl4gY2gl0wW-0-t1080x1080.webp',
+  },
+  {
+    id: 5,
+    title: 'Romantic BGM',
+    artist: 'Background Music',
+    src: '/bgm.mp3',
+    cover: '/rizky1.jpeg',
+  },
+];
+
 export default function SpotifyPlayer({ autoPlay = false }) {
+  const [trackIndex, setTrackIndex] = useState(0);
   const [playing, setPlaying] = useState(autoPlay);
   const [muted, setMuted] = useState(false);
   const [liked, setLiked] = useState(true);
@@ -18,6 +57,8 @@ export default function SpotifyPlayer({ autoPlay = false }) {
   const widgetRef = useRef(null);
   const pillRef = useRef(null);
 
+  const currentTrack = PLAYLIST[trackIndex];
+
   // Trigger autoPlay when autoPlay prop becomes true
   useEffect(() => {
     if (autoPlay) {
@@ -25,7 +66,7 @@ export default function SpotifyPlayer({ autoPlay = false }) {
     }
   }, [autoPlay]);
 
-  // Handle play/pause
+  // Handle track change / play / pause
   useEffect(() => {
     if (audioRef.current) {
       if (playing) {
@@ -34,7 +75,7 @@ export default function SpotifyPlayer({ autoPlay = false }) {
         audioRef.current.pause();
       }
     }
-  }, [playing]);
+  }, [playing, trackIndex]);
 
   // Handle mute
   useEffect(() => {
@@ -66,6 +107,18 @@ export default function SpotifyPlayer({ autoPlay = false }) {
   const togglePlay = (e) => {
     if (e) e.stopPropagation();
     setPlaying(!playing);
+  };
+
+  const nextTrack = (e) => {
+    if (e) e.stopPropagation();
+    setTrackIndex((prev) => (prev + 1) % PLAYLIST.length);
+    setPlaying(true);
+  };
+
+  const prevTrack = (e) => {
+    if (e) e.stopPropagation();
+    setTrackIndex((prev) => (prev === 0 ? PLAYLIST.length - 1 : prev - 1));
+    setPlaying(true);
   };
 
   const handleTimeUpdate = () => {
@@ -109,13 +162,6 @@ export default function SpotifyPlayer({ autoPlay = false }) {
     }
   };
 
-  const restartSong = () => {
-    if (audioRef.current) {
-      audioRef.current.currentTime = 0;
-      if (!playing) setPlaying(true);
-    }
-  };
-
   // GSAP Smooth Minimize Animation
   const minimizeWidget = () => {
     if (widgetRef.current) {
@@ -141,11 +187,11 @@ export default function SpotifyPlayer({ autoPlay = false }) {
       {/* Audio Element */}
       <audio
         ref={audioRef}
-        src="/Shape of My Heart_spotdown.org.mp3"
+        src={currentTrack.src}
         preload="metadata"
         onTimeUpdate={handleTimeUpdate}
         onLoadedMetadata={handleLoadedMetadata}
-        onEnded={() => setPlaying(false)}
+        onEnded={nextTrack}
       />
 
       {/* ── MODE 1: Sleek Floating Mini Pill (default) ── */}
@@ -179,10 +225,10 @@ export default function SpotifyPlayer({ autoPlay = false }) {
             border: '1.5px solid #1DB954',
           }}>
             <img
-              src="/Shape of my heart Backstreet Boys.jfif"
-              alt="Shape of My Heart"
+              src={currentTrack.cover}
+              alt={currentTrack.title}
               style={{ width: '100%', height: '100%', objectFit: 'cover' }}
-              onError={(e) => { e.target.src = '/Shape of my heart Backstreet Boys.jfif'; }}
+              onError={(e) => { e.target.src = '/rizky1.jpeg'; }}
             />
             {playing && (
               <div className="anim-spin" style={{
@@ -195,12 +241,12 @@ export default function SpotifyPlayer({ autoPlay = false }) {
           </div>
 
           {/* Song Info */}
-          <div style={{ overflow: 'hidden', paddingRight: 4 }}>
+          <div style={{ overflow: 'hidden', paddingRight: 4, maxWidth: 140 }}>
             <div style={{
               fontSize: '0.78rem', fontWeight: 700, color: '#ffffff',
-              lineHeight: 1.1, whiteSpace: 'nowrap'
+              lineHeight: 1.1, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis'
             }}>
-              Shape of My Heart
+              {currentTrack.title}
             </div>
             <div style={{
               fontSize: '0.66rem', color: '#1DB954', fontWeight: 600,
@@ -273,10 +319,10 @@ export default function SpotifyPlayer({ autoPlay = false }) {
             background: '#282828',
           }}>
             <img
-              src="/Shape of my heart Backstreet Boys.jfif"
-              alt="Shape of My Heart"
+              src={currentTrack.cover}
+              alt={currentTrack.title}
               style={{ width: '100%', height: '100%', objectFit: 'cover' }}
-              onError={(e) => { e.target.src = '/Shape of my heart Backstreet Boys.jfif'; }}
+              onError={(e) => { e.target.src = '/rizky1.jpeg'; }}
             />
             {playing && (
               <div style={{
@@ -300,13 +346,13 @@ export default function SpotifyPlayer({ autoPlay = false }) {
                   whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis',
                   letterSpacing: '-0.2px'
                 }}>
-                  Shape of My Heart
+                  {currentTrack.title}
                 </div>
                 <div style={{
                   fontSize: '0.74rem', color: '#b3b3b3', fontWeight: 500,
                   whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis', marginTop: 1
                 }}>
-                  Backstreet Boys
+                  {currentTrack.artist}
                 </div>
               </div>
 
@@ -359,7 +405,7 @@ export default function SpotifyPlayer({ autoPlay = false }) {
               </button>
 
               <button
-                onClick={restartSong}
+                onClick={prevTrack}
                 style={{ background: 'none', border: 'none', color: '#ffffff', cursor: 'pointer', padding: 2 }}
               >
                 <SkipBack size={18} fill="#ffffff" />
@@ -378,7 +424,7 @@ export default function SpotifyPlayer({ autoPlay = false }) {
               </button>
 
               <button
-                onClick={restartSong}
+                onClick={nextTrack}
                 style={{ background: 'none', border: 'none', color: '#ffffff', cursor: 'pointer', padding: 2 }}
               >
                 <SkipForward size={18} fill="#ffffff" />

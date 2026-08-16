@@ -179,7 +179,7 @@ export default function BirthdayCake({ onShowGallery }) {
             <h2 style={{
               fontFamily: 'var(--font-display)', fontSize: '2rem', color: 'var(--berry)',
               lineHeight: 1.15, marginBottom: 4
-            }}>Make a Wish, James 🍵✨</h2>
+            }}>Make a Wish, Rizky 🤍✨</h2>
             <Sparkles size={18} color="#3b82f6" />
           </div>
           <p style={{
@@ -250,9 +250,9 @@ export default function BirthdayCake({ onShowGallery }) {
             boxShadow: 'inset 0 4px 10px rgba(255,255,255,0.6), 0 6px 16px rgba(15,23,42,0.15)',
             display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 12, zIndex: 4,
           }}>
-            <span style={{ fontSize: '1rem', filter: 'drop-shadow(0 2px 4px rgba(0,0,0,0.15))' }}>🍵</span>
-            <span style={{ fontSize: '1rem', filter: 'drop-shadow(0 2px 4px rgba(0,0,0,0.15))' }}>🍃</span>
-            <span style={{ fontSize: '1rem', filter: 'drop-shadow(0 2px 4px rgba(0,0,0,0.15))' }}>🍵</span>
+            <span style={{ fontSize: '1rem', filter: 'drop-shadow(0 2px 4px rgba(0,0,0,0.15))' }}>🤍</span>
+            <span style={{ fontSize: '1rem', filter: 'drop-shadow(0 2px 4px rgba(0,0,0,0.15))' }}>✨</span>
+            <span style={{ fontSize: '1rem', filter: 'drop-shadow(0 2px 4px rgba(0,0,0,0.15))' }}>🤍</span>
           </div>
 
           {/* Elegant Cream Drips */}
@@ -288,7 +288,7 @@ export default function BirthdayCake({ onShowGallery }) {
                 fontFamily: 'var(--font-display)', fontSize: '1.35rem', color: '#1e40af',
                 fontWeight: 700, letterSpacing: '0.5px', margin: 0, lineHeight: 1.1
               }}>
-                Happy Birthday James! 🍵💙
+                Happy Birthday Rizky! 🎂🤍
               </span>
             </div>
           </div>

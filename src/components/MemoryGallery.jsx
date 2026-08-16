@@ -9,13 +9,17 @@ export default function MemoryGallery({ onNext }) {
   const containerRef = useRef(null);
 
   const exhibits = [
-    { src: '/james 1.jfif', tag: 'EXHIBIT #01', title: 'Handsome Radiance 🌟' },
-    { src: '/james 2.jfif', tag: 'EXHIBIT #02', title: 'Sweet Smile ✨' },
-    { src: '/james 3.jfif', tag: 'EXHIBIT #03', title: 'Cool & Joyful 🌸' },
-    { src: '/james 4.jfif', tag: 'EXHIBIT #04', title: 'Warm Atmosphere ☀️' },
-    { src: '/james 5.jfif', tag: 'EXHIBIT #05', title: 'Precious Moments 💎' },
-    { src: '/james 6.jfif', tag: 'EXHIBIT #06', title: 'Sweet Memories 💖' },
-    { src: '/james 7.jfif', tag: 'EXHIBIT #07', title: 'Favorite View 🌺' },
+    { src: '/rizky1.jpeg', tag: 'EXHIBIT #01', title: 'Handsome Radiance 🌟' },
+    { src: '/rizky2.jpeg', tag: 'EXHIBIT #02', title: 'Sweet Smile ✨' },
+    { src: '/rizky3.jpeg', tag: 'EXHIBIT #03', title: 'Cool & Joyful 🌸' },
+    { src: '/rizky4.jpeg', tag: 'EXHIBIT #04', title: 'Warm Atmosphere ☀️' },
+    { src: '/rizky5.jpeg', tag: 'EXHIBIT #05', title: 'Precious Moments 💎' },
+    { src: '/rizky6.jpeg', tag: 'EXHIBIT #06', title: 'Sweet Memories 💖' },
+    { src: '/rizky7.jpeg', tag: 'EXHIBIT #07', title: 'Favorite View 🌺' },
+    { src: '/rizky8.jpeg', tag: 'EXHIBIT #08', title: 'Lovely Smile 💫' },
+    { src: '/rizky9.jpeg', tag: 'EXHIBIT #09', title: 'Charming Moment 🌿' },
+    { src: '/rizky10.jpeg', tag: 'EXHIBIT #10', title: 'Special Memory 💙' },
+    { src: '/rizky11.jpeg', tag: 'EXHIBIT #11', title: 'Unforgettable Day ✨' },
   ];
 
   useEffect(() => {
@@ -109,14 +113,14 @@ export default function MemoryGallery({ onNext }) {
         }}>
           <Sparkles size={13} color="#4a6b34" />
           <span style={{ fontSize: '0.72rem', fontWeight: 700, color: '#4a6b34', letterSpacing: 1.5, textTransform: 'uppercase' }}>
-            Galeri Foto & Kenangan 🍵
+            Galeri Foto & Kenangan 🤍
           </span>
         </div>
         <h1 style={{
-          fontFamily: 'var(--font-display)', fontSize: '2.2rem', color: '#1e40af',
+          fontFamily: 'var(--font-display)', fontSize: '2rem', color: '#1e40af',
           lineHeight: 1.15, marginBottom: 6, letterSpacing: '-0.5px'
         }}>
-          Galeri Foto James 🍵✨
+          Galeri Foto Rizky 🤍✨
         </h1>
       </div>
 
@@ -162,7 +166,7 @@ export default function MemoryGallery({ onNext }) {
               width: '100%', height: '100%', objectFit: 'cover',
               transformOrigin: 'center center'
             }}
-            onError={(e) => { e.target.src = '/james 1.jfif'; }}
+            onError={(e) => { e.target.src = '/rizky1.jpeg'; }}
           />
 
           {/* Lightbox Inspect Trigger */}
