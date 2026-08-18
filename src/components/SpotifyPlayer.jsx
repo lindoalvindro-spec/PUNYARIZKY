@@ -8,17 +8,17 @@ import gsap from 'gsap';
 const PLAYLIST = [
   {
     id: 1,
-    title: 'Pasilyo',
-    artist: 'SunKissed Lola',
-    src: '/Pasilyo_spotdown.org.mp3',
-    cover: '/pasilyo.webp',
-  },
-  {
-    id: 2,
     title: 'Shape of My Heart',
     artist: 'Backstreet Boys',
     src: '/Shape of My Heart_spotdown.org.mp3',
     cover: '/Shape of my heart Backstreet Boys.jfif',
+  },
+  {
+    id: 2,
+    title: 'Pasilyo',
+    artist: 'SunKissed Lola',
+    src: '/Pasilyo_spotdown.org.mp3',
+    cover: '/pasilyo.webp',
   },
   {
     id: 3,
